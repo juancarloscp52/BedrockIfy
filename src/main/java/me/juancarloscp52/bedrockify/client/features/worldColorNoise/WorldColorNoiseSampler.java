@@ -1,20 +1,32 @@
 package me.juancarloscp52.bedrockify.client.features.worldColorNoise;
 
-import com.google.common.collect.ImmutableList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.levelgen.synth.PerlinSimplexNoise;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.levelgen.synth.Noise;
+import net.minecraft.world.level.levelgen.synth.NoiseStack;
+import net.minecraft.world.level.levelgen.synth.SimplexNoise;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 
 public class WorldColorNoiseSampler {
-    PerlinSimplexNoise noiseSampler;
+    private final Noise noiseSampler;
     public WorldColorNoiseSampler(){
-        noiseSampler = new PerlinSimplexNoise(new WorldgenRandom(new LegacyRandomSource(98756L)), ImmutableList.of(-1, 0, 1));
+        // Three simplex octaves (-1, 0, 1), each one weighting half of the next lower frequency.
+        final RandomSource random = new WorldgenRandom(new LegacyRandomSource(98756L));
+        final SimplexNoise baseOctave = new SimplexNoise(random);
+        final SimplexNoise lowOctave = new SimplexNoise(random);
+        final long highOctaveSeed = (long) (baseOctave.get(0, 0, 0) * 9.223372E18F);
+        final SimplexNoise highOctave = new SimplexNoise(new WorldgenRandom(new LegacyRandomSource(highOctaveSeed)));
+        noiseSampler = NoiseStack.builder()
+                .add(highOctave, 2.0, 1 / 7f)
+                .add(baseOctave, 1.0, 2 / 7f)
+                .add(lowOctave, 0.5, 4 / 7f)
+                .build();
     }
 
     public double getSample (double x, double z, float scale){
-        return noiseSampler.getValue(x/scale,z/scale, true);
+        return noiseSampler.get(x/scale,z/scale);
     }
 
     public int applyNoise(BlockPos pos, int previousColor, float scale, float intensity){

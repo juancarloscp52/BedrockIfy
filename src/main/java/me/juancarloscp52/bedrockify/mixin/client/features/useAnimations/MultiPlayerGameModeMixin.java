@@ -4,6 +4,7 @@ import me.juancarloscp52.bedrockify.client.features.useAnimations.AnimationsHelp
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
@@ -13,6 +14,7 @@ import net.minecraft.world.InteractionHand;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Environment(EnvType.CLIENT)
@@ -40,5 +42,17 @@ public abstract class MultiPlayerGameModeMixin {
         }
 
         AnimationsHelper.notifyChangedSlot((hand == InteractionHand.OFF_HAND) ? Inventory.SLOT_OFFHAND : player.getInventory().getSelectedSlot());
+    }
+
+    /**
+     * Drop animation for Hotbar item.
+     */
+    @Inject(method = "dropItem", at = @At("HEAD"))
+    private void bedrockify$animateHotbarItemDrop(LocalPlayer player, boolean entireStack, CallbackInfo ci) {
+        if (entireStack) {
+            return;
+        }
+
+        AnimationsHelper.doBobbingAnimation(player.getMainHandItem());
     }
 }

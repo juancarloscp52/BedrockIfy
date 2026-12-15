@@ -15,7 +15,7 @@ public class BedrockIfyDatagen implements DataGeneratorEntrypoint {
 
     @Override
     public void buildRegistry(RegistrySetBuilder registryBuilder) {
-        registryBuilder.add(Registries.CONFIGURED_FEATURE, BedrockIfyWorldGenBootstrap::configureFeatures);
+        registryBuilder.add(Registries.FEATURE, BedrockIfyWorldGenBootstrap::configureFeatures);
         registryBuilder.add(Registries.PLACED_FEATURE, BedrockIfyWorldGenBootstrap::placedFeatures);
     }
 

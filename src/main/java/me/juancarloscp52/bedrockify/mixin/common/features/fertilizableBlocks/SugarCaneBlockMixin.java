@@ -2,6 +2,7 @@ package me.juancarloscp52.bedrockify.mixin.common.features.fertilizableBlocks;
 
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.SugarCaneBlock;
 import net.minecraft.server.level.ServerLevel;
@@ -17,19 +18,19 @@ import org.spongepowered.asm.mixin.Unique;
 @Mixin(SugarCaneBlock.class)
 public class SugarCaneBlockMixin implements BonemealableBlock {
     @Override
-    public boolean isValidBonemealTarget(LevelReader world, BlockPos pos, BlockState state) {
+    public boolean isValidBonemealTarget(LevelReader world, BlockPos pos, BlockState state, BonemealSource source) {
         return true;
     }
 
     @Override
-    public boolean isBonemealSuccess(Level world, RandomSource random, BlockPos pos, BlockState state) {
+    public boolean isBonemealSuccess(Level world, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
         int below = countSugarCaneBelow(world,pos);
         int above = countSugarCaneAbove(world,pos);
         return (below+above)<2;
     }
 
     @Override
-    public void performBonemeal(ServerLevel world, RandomSource random, BlockPos pos, BlockState state) {
+    public void performBonemeal(ServerLevel world, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
         int below = countSugarCaneBelow(world,pos);
         if(below<=1){
             for(int i = 1; i<=2-below; i++){

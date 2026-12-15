@@ -9,7 +9,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.GenerationStep;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType;
 
@@ -23,11 +23,11 @@ public class DyingTrees {
 
     public static final TreeDecoratorType<FullTrunkVineTreeDecorator> VINE_DECORATOR = TreeDecoratorType.register("bedrockify:vinedecorator", FullTrunkVineTreeDecorator.CODEC);
 
-    public static final ResourceKey<ConfiguredFeature<?, ?>> DYING_OAK_TREE = ResourceKey.create(Registries.CONFIGURED_FEATURE, Identifier.fromNamespaceAndPath("bedrockify", "dying_oak_tree"));
-    public static final ResourceKey<ConfiguredFeature<?, ?>> DYING_BIRCH_TREE = ResourceKey.create(Registries.CONFIGURED_FEATURE, Identifier.fromNamespaceAndPath("bedrockify", "dying_birch_tree"));
-    public static final ResourceKey<ConfiguredFeature<?, ?>> DYING_SPRUCE_TREE = ResourceKey.create(Registries.CONFIGURED_FEATURE, Identifier.fromNamespaceAndPath("bedrockify", "dying_spruce_tree"));
-    public static final ResourceKey<ConfiguredFeature<?, ?>> DYING_PINE_TREE = ResourceKey.create(Registries.CONFIGURED_FEATURE, Identifier.fromNamespaceAndPath("bedrockify", "dying_pine_tree"));
-    public static final ResourceKey<ConfiguredFeature<?, ?>> DYING_DARK_OAK_TREE = ResourceKey.create(Registries.CONFIGURED_FEATURE, Identifier.fromNamespaceAndPath("bedrockify", "dying_dark_oak_tree"));
+    public static final ResourceKey<Feature> DYING_OAK_TREE = ResourceKey.create(Registries.FEATURE, Identifier.fromNamespaceAndPath("bedrockify", "dying_oak_tree"));
+    public static final ResourceKey<Feature> DYING_BIRCH_TREE = ResourceKey.create(Registries.FEATURE, Identifier.fromNamespaceAndPath("bedrockify", "dying_birch_tree"));
+    public static final ResourceKey<Feature> DYING_SPRUCE_TREE = ResourceKey.create(Registries.FEATURE, Identifier.fromNamespaceAndPath("bedrockify", "dying_spruce_tree"));
+    public static final ResourceKey<Feature> DYING_PINE_TREE = ResourceKey.create(Registries.FEATURE, Identifier.fromNamespaceAndPath("bedrockify", "dying_pine_tree"));
+    public static final ResourceKey<Feature> DYING_DARK_OAK_TREE = ResourceKey.create(Registries.FEATURE, Identifier.fromNamespaceAndPath("bedrockify", "dying_dark_oak_tree"));
 
 
     public static final ResourceKey<PlacedFeature> DYING_BIRCH_TREE_PF = ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath("bedrockify", "dying_birch_tree"));

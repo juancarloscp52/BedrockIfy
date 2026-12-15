@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin(CloudRenderer.class)
 public abstract class CloudRendererMixin {
-    @ModifyVariable(method = "render", at = @At("HEAD"), ordinal = 0)
+    @ModifyVariable(method = "prepare(ILnet/minecraft/client/CloudStatus;FILnet/minecraft/world/phys/Vec3;JF)V", at = @At("HEAD"), ordinal = 0, argsOnly = true)
     private int bedrockify$modifyCloudColor(int original) {
         BedrockSunGlareShading sunGlareShading = BedrockifyClient.getInstance().bedrockSunGlareShading;
         Vector3f color = ARGB.vector3fFromRGB24(original);

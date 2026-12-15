@@ -40,8 +40,8 @@
     "cloth-config": "*",
     "fabricloader": ">=0.16.0",
     "fabric-api": "*",
-    "minecraft": ">=1.21.9",
-    "java": ">=21"
+    "minecraft": ">=26.3",
+    "java": ">=25"
   },
   "suggests": {
     "modmenu": ">=16.0.0"

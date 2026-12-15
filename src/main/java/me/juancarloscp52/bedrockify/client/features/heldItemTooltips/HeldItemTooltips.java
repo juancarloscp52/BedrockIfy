@@ -125,7 +125,7 @@ public class HeldItemTooltips {
         } else if (currentStack.getComponents().has(DataComponents.BUNDLE_CONTENTS)){
             var container = currentStack.getComponents().get(DataComponents.BUNDLE_CONTENTS);
             if(container != null){
-                generateTooltipsFromContainer(container.itemCopyStream().toList(), result);
+                generateTooltipsFromContainer(container.itemCopies().toList(), result);
             }
         }
 

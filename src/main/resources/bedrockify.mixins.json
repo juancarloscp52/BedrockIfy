@@ -34,7 +34,7 @@
     "client.features.hudOpacity.appleskin.HUDOverlayHandlerMixin",
 
 
-    "client.features.idleHandAnimations.ItemInHandRendererMixin",
+    "client.features.idleHandAnimations.FirstPersonHandsAndItemsRendererMixin",
     "client.features.loadingScreens.fancyMenu.ConnectScreenMixin",
     "client.features.loadingScreens.ConnectScreenMixin",
     "client.features.loadingScreens.DisconnectedScreenMixin",
@@ -55,7 +55,6 @@
 
     "client.features.slotHighlight.AbstractContainerScreenMixin",
     "client.features.useAnimations.ClientPacketListenerMixin",
-    "client.features.useAnimations.LocalPlayerMixin",
     "client.features.useAnimations.MultiPlayerGameModeMixin",
     "client.features.worldColorNoise.BiomeColorsMixin"
   ],

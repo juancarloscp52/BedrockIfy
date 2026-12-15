@@ -43,7 +43,7 @@ public abstract class FishingHookRendererMixin {
 
         matrixStack.pushPose();
         matrixStack.translate(0f, -0.0075f, 0f);
-        orderedRenderCommandQueue.submitModel(this.bobberModel, fishingBobberEntityState, matrixStack, FishingBobber3DModel.RENDER_LAYER, fishingBobberEntityState.lightCoords, OverlayTexture.NO_OVERLAY, fishingBobberEntityState.outlineColor, null);
+        orderedRenderCommandQueue.submitModel(this.bobberModel, fishingBobberEntityState, matrixStack, FishingBobber3DModel.RENDER_LAYER, fishingBobberEntityState.lightCoords, OverlayTexture.NO_OVERLAY, fishingBobberEntityState.outlineColor);
         matrixStack.popPose();
     }
 }
