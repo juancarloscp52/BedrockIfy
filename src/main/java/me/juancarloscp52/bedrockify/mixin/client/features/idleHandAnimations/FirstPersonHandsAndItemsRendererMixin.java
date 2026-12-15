@@ -3,7 +3,7 @@ package me.juancarloscp52.bedrockify.mixin.client.features.idleHandAnimations;
 import com.mojang.blaze3d.vertex.PoseStack;
 import me.juancarloscp52.bedrockify.client.BedrockifyClient;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.ItemInHandRenderer;
+import net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
 import org.spongepowered.asm.mixin.Mixin;
@@ -13,14 +13,14 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 
-@Mixin(ItemInHandRenderer.class)
-public class ItemInHandRendererMixin {
+@Mixin(FirstPersonHandsAndItemsRenderer.class)
+public class FirstPersonHandsAndItemsRendererMixin {
     @Unique
     float timer = 0;
     @Unique
     private static final float ONE_CYCLE = 2 * Mth.PI;
 
-    @Inject(method = "submitHandsWithItems(FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/player/LocalPlayer;I)V", at = @At("HEAD"))
+    @Inject(method = "submitHandsWithItems", at = @At("HEAD"))
     private void bedrockify$updateSwayDelta(CallbackInfo ci) {
         if (Minecraft.getInstance().isPaused()) {
             return;

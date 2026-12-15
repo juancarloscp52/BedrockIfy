@@ -1,10 +1,8 @@
 package me.juancarloscp52.bedrockify.common.block;
 
-import com.mojang.serialization.MapCodec;
 import me.juancarloscp52.bedrockify.Bedrockify;
 import me.juancarloscp52.bedrockify.common.block.cauldron.BedrockCauldronBehavior;
 import me.juancarloscp52.bedrockify.common.features.cauldron.BedrockCauldronProperties;
-import net.minecraft.world.level.block.AbstractCauldronBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
@@ -23,8 +21,6 @@ import net.minecraft.world.level.gameevent.GameEvent;
  * Dye items for which {@link net.minecraft.world.item.DyeItem} is implemented.
  */
 public class ColoredWaterCauldronBlock extends AbstractBECauldronBlock {
-    public static final MapCodec<ColoredWaterCauldronBlock> CODEC = ColoredWaterCauldronBlock.simpleCodec(ColoredWaterCauldronBlock::new);
-
     public static final IntegerProperty LEVEL = BedrockCauldronProperties.LEVEL_6;
     public static final int MAX_LEVEL = BedrockCauldronProperties.MAX_LEVEL_6;
 
@@ -48,11 +44,6 @@ public class ColoredWaterCauldronBlock extends AbstractBECauldronBlock {
     @Override
     public int getAnalogOutputSignal(BlockState state, Level world, BlockPos pos, Direction direction) {
         return (int) Math.ceil((float) state.getValue(LEVEL) / MAX_LEVEL * LayeredCauldronBlock.MAX_FILL_LEVEL);
-    }
-
-    @Override
-    protected MapCodec<? extends AbstractCauldronBlock> codec() {
-        return CODEC;
     }
 
     @Override

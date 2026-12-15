@@ -1,23 +1,19 @@
 package me.juancarloscp52.bedrockify.mixin.client.features.bedrockShading.sunGlare;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import me.juancarloscp52.bedrockify.client.BedrockifyClient;
 import me.juancarloscp52.bedrockify.client.features.bedrockShading.BedrockSunGlareShading;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SkyRenderer;
-import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
-import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.biome.Biomes;
-import org.joml.Matrix4f;
-import org.joml.Matrix4fStack;
 import org.joml.Vector3f;
+import org.joml.Vector3fc;
 import org.joml.Vector4f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin(SkyRenderer.class)
@@ -25,10 +21,9 @@ public abstract class SkyRendererMixin {
     @Unique
     private final BedrockSunGlareShading sunGlareShading = BedrockifyClient.getInstance().bedrockSunGlareShading;
 
-    @WrapOperation(method = "renderSun", at = @At(value = "INVOKE", target = "Lorg/joml/Matrix4fStack;scale(FFF)Lorg/joml/Matrix4f;"))
-    private Matrix4f bedrockify$modifySunRadius(Matrix4fStack instance, float x, float y, float z, Operation<Matrix4f> original) {
-        final float scale = Mth.lerp(sunGlareShading.getSunBrightnessDelta(), 1.3f, 1f);
-        return original.call(instance, x * scale, y, z * scale);
+    @ModifyArg(method = "renderSun", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SkyRenderer;applyCelestialBodyTransform(Lcom/mojang/blaze3d/vertex/PoseStack;FF)Lorg/joml/Matrix4f;"), index = 2)
+    private float bedrockify$modifySunRadius(float original) {
+        return original * Mth.lerp(sunGlareShading.getSunBrightnessDelta(), 1.3f, 1f);
     }
 
     @ModifyExpressionValue(method = "renderSun", at = @At(value = "NEW", target = "org/joml/Vector4f"))
@@ -37,8 +32,8 @@ public abstract class SkyRendererMixin {
         return original.mul(brightness, brightness, brightness, original.w);
     }
 
-    @ModifyVariable(method = "renderSkyDisc", at = @At("HEAD"))
-    private int bedrockify$modifySkyColor(int original) {
+    @ModifyVariable(method = "renderSkyDisc", at = @At("HEAD"), argsOnly = true)
+    private Vector3fc bedrockify$modifySkyColor(Vector3fc original) {
         Minecraft client = Minecraft.getInstance();
         final BedrockSunGlareShading sunGlareShading = BedrockifyClient.getInstance().bedrockSunGlareShading;
         if (!sunGlareShading.shouldApplyShading() || client.level == null) {
@@ -47,7 +42,6 @@ public abstract class SkyRendererMixin {
 
         final float delta = sunGlareShading.getSunBrightnessDelta();
         final float skyAtt = Mth.lerp(sunGlareShading.getSunIntensityDelta(), 1f, 0.6f);
-        Vector3f color = ARGB.vector3fFromRGB24(original);
 
         // Closer to the Sun, Darken the Sky, based on camera angle. Use a different multiplier for each channel in order to better match bedrock edition sky color.
         float multiplierBlue = Mth.lerp(delta, skyAtt, 1f);
@@ -61,7 +55,6 @@ public abstract class SkyRendererMixin {
             multiplierGreen = Mth.lerp(delta, darker, 1f);
             multiplierBlue = Mth.lerp(delta, darker, 1f);
         }
-        color.mul(multiplierRed, multiplierGreen, multiplierBlue);
-        return ARGB.color(new Vec3(color.x, color.y, color.z));
+        return original.mul(multiplierRed, multiplierGreen, multiplierBlue, new Vector3f());
     }
 }

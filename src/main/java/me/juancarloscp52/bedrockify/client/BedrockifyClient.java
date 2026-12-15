@@ -37,7 +37,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.state.BlockState;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.lwjgl.glfw.GLFW;
 
 import java.io.*;
 import java.util.List;
@@ -97,7 +96,7 @@ public class BedrockifyClient implements ClientModInitializer {
         bedrockBlockShading = new BedrockBlockShading();
         bedrockSunGlareShading = new BedrockSunGlareShading();
         hudOpacity = new HudOpacity();
-        keyBinding = KeyMappingHelper.registerKeyMapping(new KeyMapping("bedrockIfy.key.settings", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_B, BEDROCKIFY_CATEGORY));
+        keyBinding = KeyMappingHelper.registerKeyMapping(new KeyMapping("bedrockIfy.key.settings", InputConstants.Type.KEYBOARD, InputConstants.KEY_B, BEDROCKIFY_CATEGORY));
 
         // Register 3D Bobber Entity.
         ModelLayerRegistry.registerModelLayer(FishingBobber3DModel.MODEL_LAYER, FishingBobber3DModel::generateModel);

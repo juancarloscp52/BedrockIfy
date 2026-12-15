@@ -3,7 +3,7 @@ package me.juancarloscp52.bedrockify.mixin.client.features.screenSafeArea;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import me.juancarloscp52.bedrockify.client.BedrockifyClient;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -37,7 +37,7 @@ public abstract class GuiMixin {
     /**
      * Render the item Hotbar applying the screen border distance and transparency.
      */
-    @WrapOperation(method = "extractItemHotbar", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
+    @WrapOperation(method = "extractItemHotbar", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
     private void drawTextureHotbar(GuiGraphicsExtractor drawContext, RenderPipeline pipeline, Identifier texture, int x, int y, int width, int height, Operation<Void> original) {
         if (texture.equals(Identifier.withDefaultNamespace("hud/hotbar_selection"))) {
             original.call(drawContext, pipeline, texture, x, y - screenBorder, width, height);
@@ -48,7 +48,7 @@ public abstract class GuiMixin {
         }
     }
 
-    @WrapOperation(method = "extractItemHotbar", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIIIIIII)V"))
+    @WrapOperation(method = "extractItemHotbar", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIIIIIII)V"))
     private void drawTextureHotbar(GuiGraphicsExtractor drawContext, RenderPipeline pipeline, Identifier texture, int i, int j, int k, int l, int x, int y, int width, int height, Operation<Void> original) {
         if ((width == 29 && height == 24) || width == 182) {
             drawContext.blitSprite(pipeline, texture, i, j, k, l, x, y - screenBorder, width, height, ARGB.color(BedrockifyClient.getInstance().hudOpacity.getHudOpacity(true), -1));
@@ -69,7 +69,7 @@ public abstract class GuiMixin {
     /**
      * Apply screen border offset to mount health bars.
      */
-    @ModifyArg(method = "extractVehicleHealth", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"), index = 3)
+    @ModifyArg(method = "extractVehicleHealth", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"), index = 3)
     public int modifyTextureMountHealth(int y) {
         return y - screenBorder;
     }
